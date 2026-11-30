@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal de Compras · Matheus Amaral</title>
+  <meta name="description" content="Estudo de caso: portal de BI para a área de Compras, com ETL em Python, dez painéis de análise e dados sintéticos gerados com semente fixa.">
+  <link rel="canonical" href="https://mah-amaral.github.io/projetos/portal-compras/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Portal de Compras · estudo de caso">
+  <meta property="og:description" content="ETL em Python e dez painéis de gasto, fornecedores, preços, CMV e entregas, numa rede de cafeterias fictícia.">
+  <meta property="og:url" content="https://mah-amaral.github.io/projetos/portal-compras/">
+  <meta property="og:image" content="https://mah-amaral.github.io/assets/img/portal-menu-1600.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Caderno <b>nº 01</b><span> · Matheus Amaral</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#projetos">Projetos</a>
+      <a class="hide-sm" href="/#sobre">Sobre</a>
+      <a href="/#contato">Contato</a>
+      <button class="theme" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg>
+        <span data-theme-label>Claro</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <header class="case-head">
+    <div class="wrap">
+      <a class="back" href="/#projetos">← Todos os projetos</a>
+      <p class="label">Estudo de caso · <span class="accent">Fig. 02</span></p>
+      <h1>Portal de Compras</h1>
+      <p class="lede">Um portal de BI que reúne as notas fiscais de uma rede inteira e responde, em segundos, perguntas que antes levavam horas de planilha: quanto um item subiu, quem entrega com atraso e onde o gasto está concentrado.</p>
+      <dl class="meta">
+        <div><dt>Papel</dt><dd>Projeto individual: dados, ETL, front-end e publicação</dd></div>
+        <div><dt>Tecnologias</dt><dd>Python, pandas, NumPy, JavaScript, Chart.js, SheetJS, GitHub Actions</dd></div>
+        <div><dt>Dados</dt><dd>100% sintéticos, gerados por script com semente fixa</dd></div>
+        <div><dt>Links</dt><dd><a href="https://mah-amaral.github.io/portal-compras-portfolio/">Demonstração</a> · <a href="https://github.com/mah-amaral/portal-compras-portfolio">Código</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="case-lead-fig">
+    <div class="wrap">
+      <figure class="fig">
+        <div class="frame"><img src="/assets/img/portal-menu-1600.webp" srcset="/assets/img/portal-menu-800.webp 800w, /assets/img/portal-menu-1600.webp 1600w" sizes="(max-width: 1120px) 100vw, 1040px" width="1600" height="1000" alt="Menu principal do Portal de Compras, com dez módulos em dois grupos"></div>
+        <figcaption><span class="label">Fig. 2.1</span><span>Menu principal. Cada card abre um painel independente, com os mesmos filtros e o mesmo padrão de gráficos.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="wrap case" aria-labelledby="s1">
+    <p class="label">1 · Contexto</p>
+    <div>
+      <h2 id="s1">Uma versão pública de uma ferramenta real</h2>
+      <p>No trabalho, desenvolvi o Portal de Compras de uma holding de bares e restaurantes com mais de 50 casas. Ele virou a referência da área para acompanhar fornecedores, preços, custos e entregas, e a diretoria o usa todos os dias.</p>
+      <p>Os dados reais não podem sair da empresa. Por isso, refiz o projeto sobre uma empresa fictícia, a <strong>Quintaluz Cafés</strong>, com 23 lojas em três formatos (cafeteria, bistrô e quiosque) e uma central de produção. A arquitetura, as análises e o pipeline são os mesmos.</p>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s2">
+    <p class="label">2 · Problema</p>
+    <div>
+      <h2 id="s2">Muitas notas, nenhuma base única</h2>
+      <p>Uma área de Compras com dezenas de lojas recebe milhares de notas fiscais por mês, de centenas de fornecedores. O mesmo fornecedor aparece com grafias diferentes, o mesmo produto é comprado em unidade e em caixa, e cada análise começa com horas de limpeza manual.</p>
+      <p>Sem uma base consolidada, as perguntas da negociação ficam sem resposta rápida:</p>
+      <ul>
+        <li>Quanto o preço deste item subiu no ano, e em quais regiões?</li>
+        <li>Quanto do gasto está concentrado nos 20% maiores fornecedores?</li>
+        <li>Quem entrega no prazo e completo (OTIF)?</li>
+        <li>Qual loja tem o custo da mercadoria fora da meta?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s3">
+    <p class="label">3 · Abordagem</p>
+    <div>
+      <h2 id="s3">Primeiro os dados, depois os painéis</h2>
+      <p><strong>Um ETL por módulo.</strong> Cada painel tem um <code>build_data.py</code> que lê as planilhas de notas, padroniza nomes de fornecedores, itens e categorias, converte unidades de medida para uma unidade de referência e grava um <code>data.js</code>. O front-end só lê esse arquivo, então o site é estático e abre até sem servidor.</p>
+      <p><strong>Dados sintéticos que se comportam como reais.</strong> Para a versão pública, escrevi um gerador com semente fixa que produz cerca de 60 mil linhas de notas fiscais e as bases de CMV, OTIF e indicadores:</p>
+      <ul>
+        <li>a popularidade dos itens segue uma distribuição lognormal e o porte dos fornecedores, uma distribuição de Pareto, o que gera uma Curva ABC realista;</li>
+        <li>cada item tem tendência de preço, ruído e um choque mensal da sua commodity (café, leite, cacau, trigo, açúcar, frutas);</li>
+        <li>as bases são coerentes entre si: as compras da base de CMC somam as notas de cada loja e mês, e os pedidos do OTIF são as próprias notas;</li>
+        <li>erros de propósito, como caixa faturada como unidade e fornecedor com três grafias, obrigam o ETL a tratar os casos que aparecem na vida real.</li>
+      </ul>
+      <p><strong>Publicação com trava.</strong> O deploy no GitHub Actions procura chaves de API, tokens, caminhos da máquina e termos sensíveis no código e em todo o histórico do Git. Se encontrar algo, nada é publicado.</p>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s4">
+    <p class="label">4 · Solução</p>
+    <div>
+      <h2 id="s4">Dez painéis, um só padrão</h2>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th scope="col">Módulo</th><th scope="col">Responde</th></tr></thead>
+          <tbody>
+            <tr><td>Fornecedores</td><td>Curva ABC, ranking, OTIF, regionalização e saving potencial por item</td></tr>
+            <tr><td>Análise de Itens</td><td>Histórico de preço na unidade de referência, preço por região e tabela exportável</td></tr>
+            <tr><td>CMV e CMC</td><td>Custo da mercadoria por loja, formato e região, com média e mediana</td></tr>
+            <tr><td>Indicadores</td><td>KPIs mês a mês, prazo médio de pagamento e dias de estoque contra a meta</td></tr>
+            <tr><td>Commodities</td><td>Preço pago pela rede comparado ao IPCA e ao dólar</td></tr>
+            <tr><td>Compliance</td><td>Concentração da numeração das notas por fornecedor, com farol de risco</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Os outros quatro módulos cobrem o panorama geral, as categorias, o pipeline de projetos com calendário de RFPs e a gestão do conhecimento da área. Todos compartilham filtros com busca, um calendário que aceita vários meses ao mesmo tempo e o mesmo padrão de gráficos.</p>
+    </div>
+    <div class="full pair">
+      <figure class="fig">
+        <div class="frame"><img src="/assets/img/portal-itens-800.webp" srcset="/assets/img/portal-itens-800.webp 800w, /assets/img/portal-itens-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 480px" width="800" height="500" loading="lazy" alt="Histórico de preço médio de um café especial, de janeiro a agosto, na unidade de referência"></div>
+        <figcaption><span class="label">Fig. 2.2</span><span>Histórico de preço de um item, sempre na unidade de referência, para comparar compras em unidade e em caixa.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="frame"><img src="/assets/img/portal-cmv-800.webp" srcset="/assets/img/portal-cmv-800.webp 800w, /assets/img/portal-cmv-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 480px" width="800" height="500" loading="lazy" alt="Painel de CMV com a evolução mensal por formato de loja e a composição da receita"></div>
+        <figcaption><span class="label">Fig. 2.3</span><span>CMV geral e por formato de loja, mês a mês.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s5">
+    <p class="label">5 · Resultados</p>
+    <div>
+      <h2 id="s5">O que mudou</h2>
+      <p><strong>No trabalho,</strong> o portal virou a fonte única da área de Compras. A diretoria o usa nas decisões de compra, nas negociações e na avaliação da área, e os compradores o adotaram na rotina. Os indicadores embasam negociações com impacto direto na redução de custos. Os valores são confidenciais.</p>
+      <p><strong>Na versão pública:</strong></p>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>painéis de análise</span></div>
+        <div class="stat"><b>60 mil</b><span>linhas de notas sintéticas</span></div>
+        <div class="stat"><b>23</b><span>lojas fictícias em 3 formatos</span></div>
+        <div class="stat"><b>0</b><span>dados reais</span></div>
+      </div>
+    </div>
+    <div class="full">
+      <figure class="fig">
+        <div class="frame"><img src="/assets/img/portal-compliance-1600.webp" srcset="/assets/img/portal-compliance-800.webp 800w, /assets/img/portal-compliance-1600.webp 1600w" sizes="(max-width: 1120px) 100vw, 860px" width="1600" height="1000" loading="lazy" alt="Tabela de sequência de notas fiscais por fornecedor, com farol normal, atenção, alto e crítico"></div>
+        <figcaption><span class="label">Fig. 2.4</span><span>Compliance: notas recebidas de cada fornecedor divididas pelo intervalo da numeração no período. Quando a rede recebe quase todas as notas emitidas, o fornecedor depende muito dela como cliente.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s6">
+    <p class="label">6 · Aprendizados</p>
+    <div>
+      <h2 id="s6">O que eu levaria para o próximo projeto</h2>
+      <ul>
+        <li><strong>Unidade de medida é decisão de negócio.</strong> Comparar preço por unidade quando parte das compras vem em caixa distorce qualquer índice de inflação. Definir a unidade de referência de cada item veio antes de qualquer gráfico.</li>
+        <li><strong>Dados sintéticos precisam de relações, não só de distribuições.</strong> Sortear valores realistas é fácil. O trabalho está em manter as bases coerentes entre si, para que os painéis não se contradigam.</li>
+        <li><strong>Separar o ETL do painel simplifica tudo.</strong> Com o <code>data.js</code> pronto, o front-end não precisa de servidor nem de banco, e cada módulo pode ser reconstruído sozinho.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Próximo estudo de caso">
+    <div class="wrap">
+      <a href="/projetos/level-code/"><span class="label">Próximo · Fig. 03</span><span class="t">Level Code →</span></a>
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Matheus Amaral · São Paulo</span>
+    <span><a href="mailto:matheus.amaral.ds@outlook.com">matheus.amaral.ds@outlook.com</a></span>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

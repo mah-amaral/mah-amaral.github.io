@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level Code · Matheus Amaral</title>
+  <meta name="description" content="Estudo de caso: caderno de estudos de ciência de dados que roda Python, SQL e scikit-learn no navegador, com exercícios corrigidos por testes.">
+  <link rel="canonical" href="https://mah-amaral.github.io/projetos/level-code/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Level Code · estudo de caso">
+  <meta property="og:description" content="156 lições e 624 exercícios de Python, SQL, estatística e machine learning, executados no navegador e corrigidos por testes.">
+  <meta property="og:url" content="https://mah-amaral.github.io/projetos/level-code/">
+  <meta property="og:image" content="https://mah-amaral.github.io/assets/img/level-grafico-1600.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Caderno <b>nº 01</b><span> · Matheus Amaral</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#projetos">Projetos</a>
+      <a class="hide-sm" href="/#sobre">Sobre</a>
+      <a href="/#contato">Contato</a>
+      <button class="theme" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg>
+        <span data-theme-label>Claro</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <header class="case-head">
+    <div class="wrap">
+      <a class="back" href="/#projetos">← Todos os projetos</a>
+      <p class="label">Estudo de caso · <span class="accent">Fig. 03</span></p>
+      <h1>Level Code</h1>
+      <p class="lede">Um caderno de estudos para a transição para ciência de dados. Cada lição explica, mostra um exemplo que dá para editar e executar, provoca um erro comum e termina com exercícios corrigidos na hora, tudo no navegador.</p>
+      <dl class="meta">
+        <div><dt>Papel</dt><dd>Projeto pessoal: conteúdo, código e design</dd></div>
+        <div><dt>Tecnologias</dt><dd>Pyodide, pandas, matplotlib, seaborn, SciPy, statsmodels, scikit-learn, SQLite, CodeMirror</dd></div>
+        <div><dt>Plataforma</dt><dd>Navegador, no computador e no celular, também sem internet</dd></div>
+        <div><dt>Links</dt><dd><a href="https://mah-amaral.github.io/level-code/">Abrir o app</a> · <a href="https://github.com/mah-amaral/level-code">Código</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="case-lead-fig">
+    <div class="wrap">
+      <figure class="fig">
+        <div class="frame"><img src="/assets/img/level-licao-1600.webp" srcset="/assets/img/level-licao-800.webp 800w, /assets/img/level-licao-1600.webp 1600w" sizes="(max-width: 1120px) 100vw, 1040px" width="1600" height="1000" alt="Lição de strings em Python, com o código do experimento e a saída executada no navegador"></div>
+        <figcaption><span class="label">Fig. 3.1</span><span>Parte II de uma lição: o exemplo é editável e roda em Python de verdade, dentro do navegador.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="wrap case" aria-labelledby="s1">
+    <p class="label">1 · Contexto</p>
+    <div>
+      <h2 id="s1">Estudar com o mesmo rigor do trabalho</h2>
+      <p>Para passar de analista de dados a cientista de dados, eu precisava de estatística, machine learning e prática diária, encaixada na rotina e no celular. Construí o Level Code para isso: o app que eu queria usar para estudar.</p>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s2">
+    <p class="label">2 · Problema</p>
+    <div>
+      <h2 id="s2">Teoria de um lado, prática do outro</h2>
+      <ul>
+        <li>Cursos em vídeo separam a explicação do exercício, e o exercício costuma ficar sem correção.</li>
+        <li>Praticar pandas ou scikit-learn exige ambiente instalado, o que tira o estudo do celular e dos intervalos curtos.</li>
+        <li>Sem revisão, o que foi aprendido em uma semana some na seguinte.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s3">
+    <p class="label">3 · Abordagem</p>
+    <div>
+      <h2 id="s3">Python de verdade, sem servidor</h2>
+      <p><strong>Execução no navegador.</strong> O código roda no Pyodide (CPython compilado para WebAssembly) dentro de um Web Worker. A interface não trava, e um laço infinito pode ser interrompido por tempo limite. Os pacotes são instalados a partir dos <code>import</code> do código, e o seaborn, que não vem com o Pyodide, é instalado pelo <code>micropip</code> na primeira vez.</p>
+      <p><strong>Correção por testes.</strong> Cada exercício de código tem testes em Python que rodam depois do código da pessoa, no mesmo espaço de nomes. Nos exercícios de gráfico, os testes não comparam imagens: inspecionam o objeto do matplotlib (barras, linhas, cores, títulos e legendas).</p>
+      <p><strong>Terminal e Git simulados.</strong> Para as trilhas de Linux e Git, escrevi em Python um bash e um Git com as mesmas mensagens do original, além de um GitHub em memória com <code>push</code>, <code>pull</code> e pull requests. Um "colega" envia commits para a pessoa praticar conflitos.</p>
+      <p><strong>Dados fictícios com semente fixa</strong> para estatística e ML: entregas de fornecedores, um teste A/B de checkout, um ano de vendas diárias e uma base de 600 clientes para prever cancelamento.</p>
+    </div>
+    <div class="full pair">
+      <figure class="fig">
+        <div class="frame"><img src="/assets/img/level-grafico-800.webp" srcset="/assets/img/level-grafico-800.webp 800w, /assets/img/level-grafico-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 480px" width="800" height="500" loading="lazy" alt="Quatro gráficos do matplotlib, de linha, barras, dispersão e histograma, gerados no navegador"></div>
+        <figcaption><span class="label">Fig. 3.2</span><span>Trilha de Visualização: o matplotlib desenha no navegador, e os testes leem a figura.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="frame"><img src="/assets/img/level-terminal-800.webp" srcset="/assets/img/level-terminal-800.webp 800w, /assets/img/level-terminal-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 480px" width="800" height="500" loading="lazy" alt="Terminal simulado com a saída de git status e git commit"></div>
+        <figcaption><span class="label">Fig. 3.3</span><span>Git simulado em Python, com as mesmas mensagens do Git real.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s4">
+    <p class="label">4 · Solução</p>
+    <div>
+      <h2 id="s4">Sete trilhas numa rota</h2>
+      <p>A rota do cientista de dados ordena as trilhas: programar em Python, manipular dados com pandas e SQL, visualizar, estatística e machine learning, com Linux e Git em paralelo.</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th scope="col">Trilha</th><th scope="col">Módulos</th><th scope="col">Lições</th><th scope="col">Exercícios</th></tr></thead>
+          <tbody>
+            <tr><td>Python</td><td>8</td><td>51</td><td>204</td></tr>
+            <tr><td>SQL</td><td>5</td><td>25</td><td>100</td></tr>
+            <tr><td>Visualização de dados</td><td>4</td><td>16</td><td>64</td></tr>
+            <tr><td>Estatística</td><td>4</td><td>16</td><td>64</td></tr>
+            <tr><td>Machine Learning</td><td>4</td><td>16</td><td>64</td></tr>
+            <tr><td>Linux e terminal</td><td>4</td><td>16</td><td>64</td></tr>
+            <tr><td>Git e GitHub</td><td>4</td><td>16</td><td>64</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Para manter o ritmo, o app dá XP por exercício, tem níveis, sequência diária e 29 conquistas. A repetição espaçada traz cada exercício resolvido de volta depois de 1, 3, 7, 15 e 30 dias.</p>
+    </div>
+    <div class="full">
+      <figure class="fig">
+        <div class="frame"><img src="/assets/img/level-trilhas-1600.webp" srcset="/assets/img/level-trilhas-800.webp 800w, /assets/img/level-trilhas-1600.webp 1600w" sizes="(max-width: 1120px) 100vw, 860px" width="1600" height="1000" loading="lazy" alt="Tela de trilhas com a rota do cientista de dados em etapas numeradas"></div>
+        <figcaption><span class="label">Fig. 3.4</span><span>A rota recomendada, com o progresso de cada etapa e a próxima lição sugerida.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s5">
+    <p class="label">5 · Resultados</p>
+    <div>
+      <h2 id="s5">O que existe hoje</h2>
+      <div class="stats">
+        <div class="stat"><b>156</b><span>lições</span></div>
+        <div class="stat"><b>624</b><span>exercícios corrigidos por testes</span></div>
+        <div class="stat"><b>67</b><span>desafios de fim de módulo</span></div>
+        <div class="stat"><b>0</b><span>servidores</span></div>
+      </div>
+      <p>Um validador roda a solução de cada exercício contra os testes e confirma que o código inicial falha. Assim, uma mudança no conteúdo ou no executor não quebra um exercício sem que eu perceba.</p>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s6">
+    <p class="label">6 · Aprendizados</p>
+    <div>
+      <h2 id="s6">O que eu levaria para o próximo projeto</h2>
+      <ul>
+        <li><strong>Testar o objeto, não a imagem.</strong> Conferir um gráfico pelos elementos do matplotlib é estável e permite dizer exatamente o que está errado, como a cor de uma série ou um rótulo faltando. Comparar pixels só diria que a imagem é diferente.</li>
+        <li><strong>Conteúdo também precisa de teste automatizado.</strong> Com mais de 600 exercícios, o validador é o que mantém o conjunto coerente.</li>
+        <li><strong>Escrever um exercício obriga a entender o assunto.</strong> Montar os testes de estatística e ML foi, por si só, uma forma de estudo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Próximo estudo de caso">
+    <div class="wrap">
+      <a href="/projetos/agentes-ia/"><span class="label">Próximo · Fig. 04</span><span class="t">Agentes de IA no n8n →</span></a>
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Matheus Amaral · São Paulo</span>
+    <span><a href="mailto:matheus.amaral.ds@outlook.com">matheus.amaral.ds@outlook.com</a></span>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

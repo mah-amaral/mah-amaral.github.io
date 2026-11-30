@@ -1,0 +1,49 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Montar a pasta do site
+        run: |
+          mkdir _site
+          cp -r index.html 404.html .nojekyll robots.txt sitemap.xml assets projetos curriculo _site/
+
+      - name: Conferir links internos
+        run: |
+          cd _site
+          falhou=0
+          for f in $(find . -name '*.html'); do
+            for alvo in $(grep -oE '(href|src)="/[^"#]*' "$f" | sed -E 's/^(href|src)="//'); do
+              caminho=".${alvo}"
+              [ -d "$caminho" ] && caminho="${caminho%/}/index.html"
+              if [ ! -e "$caminho" ]; then echo "Link quebrado em $f: $alvo"; falhou=1; fi
+            done
+          done
+          exit $falhou
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

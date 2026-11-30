@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mah-amaral.github.io/sitemap.xml

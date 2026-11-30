@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentes de IA no n8n · Matheus Amaral</title>
+  <meta name="description" content="Estudo de caso: assistente multiagente no n8n para e-mail, agenda e contatos, e um agente que faz a triagem do Gmail.">
+  <link rel="canonical" href="https://mah-amaral.github.io/projetos/agentes-ia/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Agentes de IA no n8n · estudo de caso">
+  <meta property="og:description" content="Um orquestrador que delega a agentes de e-mail, agenda e contatos, e um agente que etiqueta e-mails e escreve rascunhos.">
+  <meta property="og:url" content="https://mah-amaral.github.io/projetos/agentes-ia/">
+  <meta property="og:image" content="https://mah-amaral.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Caderno <b>nº 01</b><span> · Matheus Amaral</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#projetos">Projetos</a>
+      <a class="hide-sm" href="/#sobre">Sobre</a>
+      <a href="/#contato">Contato</a>
+      <button class="theme" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg>
+        <span data-theme-label>Claro</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <header class="case-head">
+    <div class="wrap">
+      <a class="back" href="/#projetos">← Todos os projetos</a>
+      <p class="label">Estudo de caso · <span class="accent">Fig. 04</span></p>
+      <h1>Agentes de IA no n8n</h1>
+      <p class="lede">Dois experimentos com modelos de linguagem que usam ferramentas: um assistente em que um orquestrador delega pedidos a agentes especialistas, e um agente que faz a triagem da caixa de entrada sem enviar nada sozinho.</p>
+      <dl class="meta">
+        <div><dt>Papel</dt><dd>Projeto pessoal: arquitetura, prompts e workflows</dd></div>
+        <div><dt>Tecnologias</dt><dd>n8n, AI Agent, LLM via OpenRouter, Gmail, Google Calendar, Google Contacts</dd></div>
+        <div><dt>Modelo</dt><dd><code>openai/gpt-5.1</code> no assistente multiagente</dd></div>
+        <div><dt>Links</dt><dd><a href="https://github.com/mah-amaral/ai-personal-assistant-n8n">Assistente</a> · <a href="https://github.com/mah-amaral/ai-email-agent-n8n">Agente de e-mail</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="case-lead-fig">
+    <div class="wrap">
+      <figure class="fig narrow">
+        <div class="frame"><img src="/assets/img/n8n-orquestrador-800.webp" sizes="(max-width: 1120px) 100vw, 800px" width="800" height="474" alt="Workflow do orquestrador no n8n: gatilho de chat, modelo, memória, Think, Calculadora e chamadas aos agentes de e-mail, agenda e contatos"></div>
+        <figcaption><span class="label">Fig. 4.1</span><span>O orquestrador não executa ações: escolhe o especialista e passa a ele os dados de que precisa.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="wrap case" aria-labelledby="s1">
+    <p class="label">1 · Contexto</p>
+    <div>
+      <h2 id="s1">IA generativa aplicada à rotina</h2>
+      <p>No trabalho, uso IA generativa e engenharia de prompt para automatizar tarefas repetitivas e acelerar análises. Estes dois projetos foram a forma de entender, na prática, como um agente decide quais ferramentas chamar e onde ele erra.</p>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s2">
+    <p class="label">2 · Problema</p>
+    <div>
+      <h2 id="s2">Um agente com ferramentas demais</h2>
+      <p>Um único agente com todas as ferramentas de e-mail, agenda e contatos mistura responsabilidades. Ele pode enviar um e-mail antes de encontrar o endereço do contato, criar um evento sem participantes ou inventar um ID. Na caixa de entrada, o risco é outro: um agente que envia respostas sem revisão.</p>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s3">
+    <p class="label">3 · Abordagem</p>
+    <div>
+      <h2 id="s3">Separar a decisão da execução</h2>
+      <ul>
+        <li><strong>Orquestrador:</strong> interpreta o pedido, usa a ferramenta Think quando ele é ambíguo e chama o especialista certo. O prompt proíbe que ele escreva e-mails ou crie eventos.</li>
+        <li><strong>Especialistas como sub-workflows:</strong> e-mail, agenda e contatos são workflows separados, cada um com o seu modelo, as suas ferramentas e um retorno explícito de sucesso ou erro.</li>
+        <li><strong>Regras de ordem no prompt:</strong> para enviar um e-mail ou criar um evento com participantes, o contato precisa vir do agente de contatos. Para atualizar ou apagar, o ID precisa vir de uma busca. Um rascunho não exige essa verificação.</li>
+        <li><strong>Sem duplicados:</strong> o agente de contatos sempre busca antes de criar.</li>
+      </ul>
+    </div>
+    <div class="full">
+      <figure class="fig narrow">
+        <div class="frame"><img src="/assets/img/n8n-email-800.webp" sizes="(max-width: 1120px) 100vw, 800px" width="800" height="525" loading="lazy" alt="Workflow do agente de e-mail, com ferramentas de enviar, responder, buscar, rascunho, etiquetas e marcar como não lido"></div>
+        <figcaption><span class="label">Fig. 4.2</span><span>Agente de e-mail: sete ferramentas do Gmail e saídas de sucesso e erro para o orquestrador.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s4">
+    <p class="label">4 · Solução</p>
+    <div>
+      <h2 id="s4">Dois workflows, dois níveis de autonomia</h2>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th scope="col">Projeto</th><th scope="col">Como funciona</th></tr></thead>
+          <tbody>
+            <tr><td>Assistente</td><td>Chat no n8n. O orquestrador delega a três especialistas, que buscam, criam, atualizam ou apagam e-mails, eventos e contatos.</td></tr>
+            <tr><td>Agente de e-mail</td><td>A cada minuto, lê os e-mails novos, aplica uma de quatro etiquetas (Agendamentos, Financeiro, Ofertas ou Pessoal), escreve um rascunho de resposta e, se for um agendamento, cria o evento na agenda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>No agente de e-mail, a memória da conversa usa o endereço do remetente como chave. E-mails seguidos da mesma pessoa compartilham o contexto.</p>
+    </div>
+    <div class="full">
+      <figure class="fig narrow">
+        <div class="frame"><img src="/assets/img/n8n-agente-email-800.webp" sizes="(max-width: 1120px) 100vw, 800px" width="800" height="290" loading="lazy" alt="Workflow do agente de e-mail com gatilho do Gmail, modelo, memória e as ferramentas de evento, rascunho e etiquetas"></div>
+        <figcaption><span class="label">Fig. 4.3</span><span>Triagem da caixa de entrada: etiqueta, rascunho e evento, sem envio automático.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s5">
+    <p class="label">5 · Resultados</p>
+    <div>
+      <h2 id="s5">O que existe hoje</h2>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>workflows no assistente</span></div>
+        <div class="stat"><b>3</b><span>agentes especialistas</span></div>
+        <div class="stat"><b>4</b><span>categorias de e-mail</span></div>
+      </div>
+      <p>Os workflows, os prompts de sistema e a descrição de cada agente estão no GitHub, com o passo a passo para importar no n8n. Os projetos não foram medidos em uso contínuo, então não há números de tempo economizado.</p>
+    </div>
+  </section>
+
+  <section class="wrap case" aria-labelledby="s6">
+    <p class="label">6 · Aprendizados</p>
+    <div>
+      <h2 id="s6">O que eu levaria para o próximo projeto</h2>
+      <ul>
+        <li><strong>Regras explícitas valem mais que descrições longas.</strong> Instruções como "busque o contato antes de enviar" e "nunca invente um ID" deixam o comportamento previsível e fácil de revisar, mais do que uma descrição longa do papel do agente.</li>
+        <li><strong>Autonomia é uma escolha de projeto.</strong> No agente de e-mail, deixar o envio para a pessoa mantém uma revisão humana antes de qualquer mensagem sair.</li>
+        <li><strong>Separar agentes tem custo.</strong> Cada especialista é mais uma chamada ao modelo, então a divisão só compensa quando as responsabilidades são de fato diferentes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Próximo estudo de caso">
+    <div class="wrap">
+      <a href="/projetos/portal-compras/"><span class="label">Voltar ao início · Fig. 02</span><span class="t">Portal de Compras →</span></a>
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Matheus Amaral · São Paulo</span>
+    <span><a href="mailto:matheus.amaral.ds@outlook.com">matheus.amaral.ds@outlook.com</a></span>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
